@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Game Hub</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header>
+    <h1>Game Hub</h1>
+    <p>Choose a game and play in your browser.</p>
+  </header>
+
+  <main>
+    <aside class="sidebar">
+      <h2>Games</h2>
+      <ul id="game-list">
+        <li><button data-src="games/tictactoe.html">Tic‑Tac‑Toe</button></li>
+        <li><button data-src="games/snake.html">Snake</button></li>
+        <!-- Add more games here by adding <li><button data-src="games/yourgame.html">Your Game</button></li> -->
+      </ul>
+
+      <div class="controls">
+        <button id="open-new-tab">Open current game in new tab</button>
+        <small>For fullscreen or mobile, open the game in its own tab.</small>
+      </div>
+    </aside>
+
+    <section class="game-area">
+      <!-- The launcher loads games into this iframe -->
+      <iframe id="game-frame" src="games/tictactoe.html" title="Game frame"></iframe>
+    </section>
+  </main>
+
+  <footer>
+    <small>Built with HTML/CSS/JS — add more games in the games/ folder.</small>
+  </footer>
+
+  <script>
+    const gameList = document.getElementById('game-list');
+    const frame = document.getElementById('game-frame');
+    const openNewTab = document.getElementById('open-new-tab');
+
+    gameList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button[data-src]');
+      if (!btn) return;
+      const src = btn.dataset.src;
+      frame.src = src;
+    });
+
+    openNewTab.addEventListener('click', () => {
+      // open the iframe src in a new tab
+      window.open(frame.src, '_blank');
+    });
+  </script>
+</body>
+</html>
